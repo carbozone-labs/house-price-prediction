@@ -11,7 +11,6 @@
 
 <div class="tri"></div>
 
-<!-- HEADER -->
 <header>
   <div class="logo">Ghar<em>Mol</em></div>
   <div class="hright">
@@ -25,7 +24,6 @@
   </div>
 </header>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-in">
     <div>
@@ -34,7 +32,12 @@
       <div class="hero-cta">
         <button class="cta-primary" onclick="document.getElementById('tab-predict').scrollIntoView({behavior:'smooth'})">Price Predict Karo</button>
       </div>
-
+      <div class="chips">
+        <div class="chip"><span class="chip-n">98.1%</span><span class="chip-l">Accuracy</span></div>
+        <div class="chip"><span class="chip-n">8K+</span><span class="chip-l">Samples</span></div>
+        <div class="chip"><span class="chip-n">4</span><span class="chip-l">Algorithms</span></div>
+        <div class="chip"><span class="chip-n">15</span><span class="chip-l">Cities</span></div>
+      </div>
     </div>
     <div class="hero-art">
       <svg width="280" height="240" viewBox="0 0 280 240" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -67,7 +70,6 @@
   </div>
 </section>
 
-<!-- CITY STRIP -->
 <div class="city-strip">
   <div class="city-scroll">
     <div class="city-pill"><span class="cp-emoji">🌊</span>Mumbai</div>
@@ -103,88 +105,19 @@
   </div>
 </div>
 
-
-
-<!-- TABS -->
 <div class="tab-nav" style="margin-top:1.5rem">
   <button class="tab-btn active" onclick="switchTab('predict',this)">🔮 Predict</button>
   <button class="tab-btn" onclick="switchTab('compare',this)">⚖️ Compare</button>
   <button class="tab-btn" onclick="switchTab('history',this)">🕐 My History</button>
   <button class="tab-btn" onclick="switchTab('profile',this)">👤 Profile</button>
-</div>
-
-<!-- PROFILE TAB -->
-<div id="tab-profile" class="tab-panel">
-  <div class="main">
-    <div class="card">
-      <div class="card-hd">
-        <div class="card-ic">👤</div>
-        <div class="card-tt">My Profile</div>
-      </div>
-
-      <!-- Profile Info -->
-      <div class="fsec" id="profileInfo">
-        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem">
-          <div style="width:60px;height:60px;border-radius:50%;background:#FF6700;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;font-weight:700" id="profileAvatar">?</div>
-          <div>
-            <div style="font-size:1.1rem;font-weight:700" id="profileName">Loading...</div>
-            <div style="font-size:.85rem;color:#888" id="profileEmail"></div>
-            <div style="font-size:.8rem;color:#aaa" id="profileJoined"></div>
-          </div>
-          <div style="margin-left:auto;background:#fff3e0;padding:.5rem 1rem;border-radius:8px;text-align:center">
-            <div style="font-size:1.3rem;font-weight:700;color:#FF6700" id="profilePredCount">0</div>
-            <div style="font-size:.75rem;color:#888">Predictions</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Update Name -->
-      <div class="fsec">
-        <div class="sh">✏️ Naam Change Karo</div>
-        <div class="g2">
-          <div class="fi">
-            <input type="text" id="newName" placeholder="Naya naam daalo" style="width:100%;padding:.7rem;border:1.5px solid #e0e0e0;border-radius:8px;font-size:.95rem;outline:none"/>
-          </div>
-          <div class="fi">
-            <button onclick="doUpdateName()" style="width:100%;padding:.75rem;background:#FF6700;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.95rem">Naam Update Karo</button>
-          </div>
-        </div>
-        <div id="nameMsg" style="margin-top:.5rem;font-size:.85rem;display:none"></div>
-      </div>
-
-      <!-- Update Password -->
-      <div class="fsec">
-        <div class="sh">🔑 Password Change Karo</div>
-        <div style="display:flex;flex-direction:column;gap:.7rem">
-          <input type="password" id="oldPwd" placeholder="Purana Password" style="width:100%;padding:.7rem;border:1.5px solid #e0e0e0;border-radius:8px;font-size:.95rem;outline:none"/>
-          <input type="password" id="newPwd" placeholder="Naya Password (min 6 characters)" style="width:100%;padding:.7rem;border:1.5px solid #e0e0e0;border-radius:8px;font-size:.95rem;outline:none"/>
-          <input type="password" id="newPwd2" placeholder="Naya Password dobara daalo" style="width:100%;padding:.7rem;border:1.5px solid #e0e0e0;border-radius:8px;font-size:.95rem;outline:none"/>
-          <button onclick="doUpdatePassword()" style="padding:.75rem;background:#1A6B3C;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.95rem">Password Change Karo</button>
-        </div>
-        <div id="pwdMsg" style="margin-top:.5rem;font-size:.85rem;display:none"></div>
-      </div>
-
-      <!-- Delete Account -->
-      <div class="fsec">
-        <div class="sh">🗑️ Account Delete Karo</div>
-        <p style="font-size:.85rem;color:#888;margin-bottom:.8rem">Warning: Yeh action permanent hai! Aapki saari predictions bhi delete ho jayengi.</p>
-        <button onclick="doDeleteAccount()" style="padding:.75rem 1.5rem;background:#c0392b;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.95rem">🗑️ Account Delete Karo</button>
-        <div id="delMsg" style="margin-top:.5rem;font-size:.85rem;display:none"></div>
-      </div>
-
-    </div>
-  </div>
+  <button class="tab-btn" onclick="switchTab('about',this)">ℹ️ About</button>
 </div>
 
 <!-- PREDICT TAB -->
 <div id="tab-predict" class="tab-panel active">
 <div class="main">
   <div class="card">
-    <div class="card-hd">
-      <div class="card-ic">🏠</div>
-      <div class="card-tt">Property Details</div>
-    </div>
-
+    <div class="card-hd"><div class="card-ic">🏠</div><div class="card-tt">Property Details</div></div>
     <div class="fsec">
       <div class="sh">📍 Location</div>
       <div class="g2">
@@ -203,7 +136,6 @@
           </select></div>
       </div>
     </div>
-
     <div class="fsec">
       <div class="sh">🏗️ Property Type</div>
       <div class="g2">
@@ -221,7 +153,6 @@
           </select></div>
       </div>
     </div>
-
     <div class="fsec">
       <div class="sh">📐 Size and Rooms</div>
       <div class="g3">
@@ -236,7 +167,6 @@
         </div>
       </div>
     </div>
-
     <div class="fsec">
       <div class="sh">🏢 Floor Details</div>
       <div class="g2">
@@ -250,7 +180,6 @@
         </div>
       </div>
     </div>
-
     <div class="fsec">
       <div class="sh">📅 Property Age</div>
       <div class="fld">
@@ -258,7 +187,6 @@
         <div class="rw"><input type="range" id="age_years" min="0" max="40" value="8" oninput="sR(this,'age-val','years')"/></div>
       </div>
     </div>
-
     <div class="fsec">
       <div class="sh">✨ Amenities</div>
       <div class="am-grid">
@@ -274,14 +202,11 @@
       <input type="hidden" id="power_backup" value="1"/>
       <input type="hidden" id="vastu_compliant" value="0"/>
     </div>
-
     <button class="predict-btn" id="pBtn" onclick="predict()">
-      <div class="spin"></div>
-      <span>🔮 Predict Price</span>
+      <div class="spin"></div><span>🔮 Predict Price</span>
     </button>
   </div>
 
-  <!-- RESULTS -->
   <div class="rstack">
     <div class="rc" id="priceCard">
       <div class="ptag">
@@ -302,8 +227,8 @@
         <span class="cl" id="cityAvgLabel">City Average</span>
         <span class="cv" id="cityAvgVal">-</span>
       </div>
+      <button class="pdf-btn" id="pdfBtn" onclick="downloadPDF()" style="display:none">📄 Download PDF Report</button>
     </div>
-
     <div class="rc show" id="confCard">
       <div style="font-family:var(--ff-d);font-size:.95rem;color:var(--ink);margin-bottom:.7rem">🎯 Model Confidence</div>
       <div class="mwrap">
@@ -312,7 +237,6 @@
       </div>
       <div style="font-size:.78rem;color:var(--muted);margin-top:.7rem">4 algorithms trained · Gradient Boosting auto-selected · R² = 0.9814</div>
     </div>
-
     <div class="rc show" id="impCard">
       <div style="font-family:var(--ff-d);font-size:.95rem;color:var(--ink);margin-bottom:.9rem">📊 Price Factors</div>
       <div class="fi-row"><span class="fi-n">🏙️ City</span><div class="fi-bg"><div class="fi-b" data-pct="38.2"></div></div><span class="fi-p">38.2%</span></div>
@@ -351,58 +275,251 @@
 </div>
 </div>
 
+<!-- PROFILE TAB -->
+<div id="tab-profile" class="tab-panel">
+<div class="main">
+  <div class="card">
+    <div class="card-hd"><div class="card-ic">👤</div><div class="card-tt">My Profile</div></div>
+    <div class="fsec" id="profileInfo">
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap">
+        <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.9rem;color:#fff;font-weight:700;flex-shrink:0" id="profileAvatar">?</div>
+        <div>
+          <div style="font-size:1.1rem;font-weight:700;color:var(--ink)" id="profileName">Loading...</div>
+          <div style="font-size:.85rem;color:var(--muted)" id="profileEmail"></div>
+          <div style="font-size:.8rem;color:var(--muted)" id="profileJoined"></div>
+        </div>
+        <div style="margin-left:auto;background:var(--saffron-light);padding:.6rem 1.1rem;border-radius:10px;text-align:center">
+          <div style="font-size:1.4rem;font-weight:700;color:var(--saffron);font-family:var(--ff-d)" id="profilePredCount">0</div>
+          <div style="font-size:.72rem;color:var(--muted)">Predictions</div>
+        </div>
+      </div>
+    </div>
+    <div class="fsec">
+      <div class="sh">✏️ Naam Change Karo</div>
+      <div class="g2">
+        <div class="fld"><input class="inp" type="text" id="newName" placeholder="Naya naam daalo"/></div>
+        <div class="fld"><button class="predict-btn" style="margin-top:0" onclick="doUpdateName()">Update Karo</button></div>
+      </div>
+      <div id="nameMsg" style="margin-top:.5rem;font-size:.85rem;display:none"></div>
+    </div>
+    <div class="fsec">
+      <div class="sh">🔑 Password Change Karo</div>
+      <div style="display:flex;flex-direction:column;gap:.7rem">
+        <input class="inp" type="password" id="oldPwd" placeholder="Purana Password"/>
+        <input class="inp" type="password" id="newPwd" placeholder="Naya Password (min 6 characters)"/>
+        <input class="inp" type="password" id="newPwd2" placeholder="Naya Password dobara daalo"/>
+        <button class="predict-btn" style="background:linear-gradient(135deg,var(--green),#0a4a28);box-shadow:0 4px 18px rgba(26,107,60,.35)" onclick="doUpdatePassword()">Password Change Karo</button>
+      </div>
+      <div id="pwdMsg" style="margin-top:.5rem;font-size:.85rem;display:none"></div>
+    </div>
+    <div class="fsec">
+      <div class="sh">🗑️ Account Delete Karo</div>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:.8rem">Warning: Yeh action permanent hai! Aapki saari predictions bhi delete ho jayengi.</p>
+      <button onclick="doDeleteAccount()" style="padding:.75rem 1.5rem;background:#c0392b;color:#fff;border:none;border-radius:10px;font-weight:600;cursor:pointer;font-size:.92rem;font-family:var(--ff-b)">🗑️ Account Delete Karo</button>
+      <div id="delMsg" style="margin-top:.5rem;font-size:.85rem;display:none"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ABOUT TAB -->
+<div id="tab-about" class="tab-panel">
+<div class="about-wrap">
+
+  <div class="about-hero">
+    <div class="about-logo">🏡 GharMol</div>
+    <div class="about-tagline">India ka sabse accurate AI-powered Property Price Predictor</div>
+    <div class="about-badges">
+      <span class="abadge">🇮🇳 Made for India</span>
+      <span class="abadge">🤖 ML Powered</span>
+      <span class="abadge">📊 98.1% Accuracy</span>
+      <span class="abadge">🏙️ 15 Cities</span>
+    </div>
+  </div>
+
+  <div class="about-grid">
+
+    <div class="about-card">
+      <div class="about-card-title">📋 Project Overview</div>
+      <p>GharMol ek machine learning based web application hai jo Indian residential properties ka accurate price estimate karta hai. Yeh system buyers, sellers aur real estate agents ko informed decisions lene mein madad karta hai.</p>
+      <p style="margin-top:.8rem">8,000 synthetic data points pe trained, 15 major Indian cities cover karta hai — Mumbai se Lucknow tak.</p>
+    </div>
+
+    <div class="about-card">
+      <div class="about-card-title">🎯 Objectives</div>
+      <ul class="about-list">
+        <li>✅ Accurate ML model develop karna</li>
+        <li>✅ Key price factors identify karna</li>
+        <li>✅ User-friendly interface provide karna</li>
+        <li>✅ Human error aur effort reduce karna</li>
+        <li>✅ Buyers, sellers ko decision mein help karna</li>
+        <li>✅ Multiple algorithms compare karna</li>
+      </ul>
+    </div>
+
+    <div class="about-card">
+      <div class="about-card-title">🛠️ Tech Stack</div>
+      <div class="tech-grid">
+        <div class="tech-item"><span class="tech-icon">🐍</span><span>Python 3.13</span></div>
+        <div class="tech-item"><span class="tech-icon">🌐</span><span>Flask</span></div>
+        <div class="tech-item"><span class="tech-icon">🗄️</span><span>SQLite + SQLAlchemy</span></div>
+        <div class="tech-item"><span class="tech-icon">🤖</span><span>Scikit-learn</span></div>
+        <div class="tech-item"><span class="tech-icon">🐼</span><span>Pandas + NumPy</span></div>
+        <div class="tech-item"><span class="tech-icon">📊</span><span>Chart.js</span></div>
+        <div class="tech-item"><span class="tech-icon">🎨</span><span>HTML5 + CSS3</span></div>
+        <div class="tech-item"><span class="tech-icon">⚡</span><span>Vanilla JS</span></div>
+      </div>
+    </div>
+
+    <div class="about-card">
+      <div class="about-card-title">🤖 ML Algorithms Used</div>
+      <div class="algo-list">
+        <div class="algo-item">
+          <div class="algo-name">📈 Linear Regression</div>
+          <div class="algo-bar-wrap"><div class="algo-bar" style="width:85.4%;background:#888"></div></div>
+          <div class="algo-score">85.4%</div>
+        </div>
+        <div class="algo-item">
+          <div class="algo-name">🌳 Decision Tree</div>
+          <div class="algo-bar-wrap"><div class="algo-bar" style="width:93.1%;background:#FF6B1A"></div></div>
+          <div class="algo-score">93.1%</div>
+        </div>
+        <div class="algo-item">
+          <div class="algo-name">🌲 Random Forest</div>
+          <div class="algo-bar-wrap"><div class="algo-bar" style="width:97.2%;background:#D4AF37"></div></div>
+          <div class="algo-score">97.2%</div>
+        </div>
+        <div class="algo-item best-algo">
+          <div class="algo-name">🏆 Gradient Boosting <span class="best-tag-sm">BEST</span></div>
+          <div class="algo-bar-wrap"><div class="algo-bar" style="width:98.1%;background:#1A6B3C"></div></div>
+          <div class="algo-score" style="color:#1A6B3C">98.1%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-card">
+      <div class="about-card-title">🏗️ System Architecture</div>
+      <div class="arch-flow">
+        <div class="arch-box user-box">👤 User Input</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-box">🌐 Flask Backend (Port 5001)</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-box">✅ Input Validation</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-box">🤖 ML Model (Gradient Boosting)</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-box">🗄️ SQLite Database</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-box result-box">💰 Predicted Price</div>
+      </div>
+    </div>
+
+    <div class="about-card">
+      <div class="about-card-title">📦 Database Design (ERD)</div>
+      <div class="erd-wrap">
+        <div class="erd-table">
+          <div class="erd-table-name">👤 User</div>
+          <div class="erd-field pk">🔑 user_id (PK)</div>
+          <div class="erd-field">name</div>
+          <div class="erd-field">email (unique)</div>
+          <div class="erd-field">password (hashed)</div>
+          <div class="erd-field">created_at</div>
+        </div>
+        <div class="erd-rel">1 → ∞</div>
+        <div class="erd-table">
+          <div class="erd-table-name">🔮 Prediction</div>
+          <div class="erd-field pk">🔑 prediction_id (PK)</div>
+          <div class="erd-field fk">🔗 user_id (FK)</div>
+          <div class="erd-field fk">🔗 house_id (FK)</div>
+          <div class="erd-field">predicted_price</div>
+          <div class="erd-field">price_crore</div>
+          <div class="erd-field">date</div>
+        </div>
+        <div class="erd-rel">∞ → 1</div>
+        <div class="erd-table">
+          <div class="erd-table-name">🏠 House</div>
+          <div class="erd-field pk">🔑 house_id (PK)</div>
+          <div class="erd-field">city</div>
+          <div class="erd-field">property_type</div>
+          <div class="erd-field">area_sqft</div>
+          <div class="erd-field">bedrooms, bathrooms</div>
+          <div class="erd-field">+ 10 more fields</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-card">
+      <div class="about-card-title">🏙️ Supported Cities</div>
+      <div class="cities-about">
+        <div class="city-ab"><span>🌊</span>Mumbai</div>
+        <div class="city-ab"><span>🏛️</span>Delhi</div>
+        <div class="city-ab"><span>🌿</span>Bangalore</div>
+        <div class="city-ab"><span>🎓</span>Pune</div>
+        <div class="city-ab"><span>💎</span>Hyderabad</div>
+        <div class="city-ab"><span>🎭</span>Chennai</div>
+        <div class="city-ab"><span>🌸</span>Kolkata</div>
+        <div class="city-ab"><span>🏺</span>Ahmedabad</div>
+        <div class="city-ab"><span>🌹</span>Jaipur</div>
+        <div class="city-ab"><span>💰</span>Surat</div>
+        <div class="city-ab"><span>🎪</span>Lucknow</div>
+        <div class="city-ab"><span>🏗️</span>Noida</div>
+        <div class="city-ab"><span>🏢</span>Gurugram</div>
+        <div class="city-ab"><span>⚓</span>Navi Mumbai</div>
+        <div class="city-ab"><span>🌳</span>Chandigarh</div>
+      </div>
+    </div>
+
+    <div class="about-card">
+      <div class="about-card-title">✨ Features</div>
+      <div class="feat-about-grid">
+        <div class="feat-ab">🔮 AI Price Prediction</div>
+        <div class="feat-ab">👤 User Auth System</div>
+        <div class="feat-ab">🔑 Forgot Password</div>
+        <div class="feat-ab">📧 Email Notifications</div>
+        <div class="feat-ab">🕐 Prediction History</div>
+        <div class="feat-ab">⚖️ Property Compare</div>
+        <div class="feat-ab">📄 PDF Report</div>
+        <div class="feat-ab">🌙 Dark Mode</div>
+        <div class="feat-ab">📱 Responsive Design</div>
+        <div class="feat-ab">👨‍💼 Admin Dashboard</div>
+        <div class="feat-ab">🗄️ SQLite Database</div>
+        <div class="feat-ab">✅ Input Validation</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
 <!-- AUTH MODAL -->
 <div class="modal-overlay" id="authModal">
   <div class="modal">
     <button class="modal-close" onclick="closeModal()">✕</button>
-    <div class="modal-brand">
-      <div class="modal-logo">Ghar<em>Mol</em></div>
-    </div>
+    <div class="modal-brand"><div class="modal-logo">Ghar<em>Mol</em></div></div>
     <div class="modal-tabs">
       <button class="modal-tab active" data-tab="login" onclick="switchModalTab('login')">Login</button>
       <button class="modal-tab" data-tab="register" onclick="switchModalTab('register')">Register</button>
     </div>
-
-    <!-- LOGIN FORM -->
     <div class="modal-form active" id="form-login">
       <div class="merr" id="login-err"></div>
       <div class="msuc" id="login-suc"></div>
-      <div class="mfield">
-        <label>Email Address</label>
-        <input type="email" id="loginEmail" placeholder="aapka@email.com" autocomplete="email"/>
-      </div>
-      <div class="mfield">
-        <label>Password</label>
-        <input type="password" id="loginPwd" placeholder="Password" autocomplete="current-password"/>
-      </div>
-      <div style="text-align:right;margin-top:-.3rem;margin-bottom:.5rem"><a href="/forgot-password" style="font-size:.82rem;color:#FF6700;text-decoration:none;">Forgot Password?</a></div>
+      <div class="mfield"><label>Email Address</label><input type="email" id="loginEmail" placeholder="aapka@email.com" autocomplete="email"/></div>
+      <div class="mfield"><label>Password</label><input type="password" id="loginPwd" placeholder="Password" autocomplete="current-password"/></div>
+      <div style="text-align:right;margin-top:-.3rem;margin-bottom:.5rem"><a href="/forgot-password" style="font-size:.82rem;color:var(--saffron);text-decoration:none">Forgot Password?</a></div>
       <button class="mbtn" id="loginSubmitBtn" onclick="doLogin()">Login Karo</button>
     </div>
-
-    <!-- REGISTER FORM -->
     <div class="modal-form" id="form-register">
       <div class="merr" id="register-err"></div>
       <div class="msuc" id="register-suc"></div>
-      <div class="mfield">
-        <label>Aapka Naam</label>
-        <input type="text" id="regName" placeholder="Jaise: Rahul Sharma" autocomplete="name"/>
-      </div>
-      <div class="mfield">
-        <label>Email Address</label>
-        <input type="email" id="regEmail" placeholder="aapka@email.com" autocomplete="email"/>
-      </div>
-      <div class="mfield">
-        <label>Password</label>
-        <input type="password" id="regPwd" placeholder="Password" autocomplete="new-password"/>
-        <div class="mhint">Kam se kam 6 characters</div>
-      </div>
+      <div class="mfield"><label>Aapka Naam</label><input type="text" id="regName" placeholder="Jaise: Rahul Sharma" autocomplete="name"/></div>
+      <div class="mfield"><label>Email Address</label><input type="email" id="regEmail" placeholder="aapka@email.com" autocomplete="email"/></div>
+      <div class="mfield"><label>Password</label><input type="password" id="regPwd" placeholder="Password" autocomplete="new-password"/><div class="mhint">Kam se kam 6 characters</div></div>
       <button class="mbtn" id="regSubmitBtn" onclick="doRegister()">Account Banao</button>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
-
 <script src="/static/js/customer.js"></script>
 </body>
 </html>

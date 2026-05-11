@@ -1,13 +1,16 @@
 """
 🇮🇳 Indian Cities House Price Prediction — Model Training Script
 Realistic synthetic data for 15 major Indian cities.
+Algorithm Comparison: Linear Regression vs Decision Tree vs Random Forest vs GradientBoosting
 """
 
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import GradientBoostingRegressor
+from sklearn.linear_model import LinearRegression
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler, LabelEncoder
+from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.pipeline import Pipeline
 from sklearn.compose import ColumnTransformer
@@ -49,7 +52,6 @@ for _ in range(N):
     furnish   = np.random.choice(FURNISHING)
     locality  = np.random.choice(LOCALITIES, p=[0.25, 0.50, 0.25])
 
-    # Base area by property type (sq ft)
     area_ranges = {
         "Apartment":         (400, 2200),
         "Villa":             (1800, 6000),
@@ -72,19 +74,13 @@ for _ in range(N):
     power_backup = np.random.randint(0, 2)
     vastu      = np.random.randint(0, 2)
 
-    # Locality multiplier
     loc_mult = {"Prime": 1.4, "Mid": 1.0, "Outskirts": 0.7}[locality]
-
-    # Furnish multiplier
     fur_mult = {"Unfurnished": 1.0, "Semi-Furnished": 1.08, "Fully Furnished": 1.18}[furnish]
-
-    # Property type multiplier
     type_mult = {
         "Apartment": 1.0, "Villa": 1.5, "Independent House": 1.2,
         "Penthouse": 2.0, "Studio": 0.85
     }[prop_type]
 
-    # Price in ₹ Lakhs
     price = (
         cfg["base"] * (area / 1000) * cfg["premium"]
         * loc_mult * fur_mult * type_mult
@@ -114,9 +110,8 @@ for _ in range(N):
 df = pd.DataFrame(rows)
 df.to_csv("india_dataset.csv", index=False)
 print(f"✅ Dataset: {len(df)} rows across {len(CITIES)} cities")
-print(df.groupby("city")["price_lakhs"].mean().round(1).sort_values(ascending=False))
 
-# ── Features ────────────────────────────────────────────────────────────────
+# ── Features ──────────────────────────────────────────────────────────────────
 CAT_FEATURES = ["city", "property_type", "locality_type", "furnishing"]
 NUM_FEATURES = ["area_sqft","bedrooms","bathrooms","age_years","floor",
                 "total_floors","parking","lift","gym","security",
@@ -129,52 +124,98 @@ y = df[TARGET]
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
-# ── Pipeline ─────────────────────────────────────────────────────────────────
+# ── Preprocessor (shared for all models) ─────────────────────────────────────
 preprocessor = ColumnTransformer([
     ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), CAT_FEATURES),
     ("num", StandardScaler(), NUM_FEATURES),
 ])
 
-pipeline = Pipeline([
-    ("prep",  preprocessor),
-    ("model", GradientBoostingRegressor(
-        n_estimators=400, max_depth=6, learning_rate=0.05,
-        subsample=0.8, min_samples_leaf=5, random_state=42
-    )),
-])
+# ── Algorithm Comparison ──────────────────────────────────────────────────────
+ALGORITHMS = {
+    "Linear Regression": LinearRegression(),
+    "Decision Tree":     DecisionTreeRegressor(max_depth=10, min_samples_leaf=5, random_state=42),
+    "Random Forest":     RandomForestRegressor(n_estimators=100, max_depth=12, min_samples_leaf=5, random_state=42, n_jobs=-1),
+    "Gradient Boosting": GradientBoostingRegressor(n_estimators=400, max_depth=6, learning_rate=0.05, subsample=0.8, min_samples_leaf=5, random_state=42),
+}
 
-print("\n⏳ Training model…")
-pipeline.fit(X_train, y_train)
+print("\n📊 Algorithm Comparison")
+print(f"{'Algorithm':<25} {'MAE':>10} {'RMSE':>10} {'R²':>8}")
+print("-" * 58)
 
-y_pred = pipeline.predict(X_test)
-mae  = mean_absolute_error(y_test, y_pred)
-rmse = np.sqrt(mean_squared_error(y_test, y_pred))
-r2   = r2_score(y_test, y_pred)
+comparison_results = {}
+best_model_name = None
+best_r2 = -999
 
-print(f"\n📊 Model Performance")
-print(f"   MAE  : ₹{mae:.2f} Lakhs")
-print(f"   RMSE : ₹{rmse:.2f} Lakhs")
-print(f"   R²   : {r2:.4f}")
+for name, algo in ALGORITHMS.items():
+    pipe = Pipeline([("prep", preprocessor), ("model", algo)])
+    pipe.fit(X_train, y_train)
+    y_pred = pipe.predict(X_test)
 
-# Feature importance (from inner model)
-ohe_names = pipeline.named_steps["prep"].named_transformers_["cat"].get_feature_names_out(CAT_FEATURES)
-feat_names = list(ohe_names) + NUM_FEATURES
-importances = pipeline.named_steps["model"].feature_importances_
+    mae  = mean_absolute_error(y_test, y_pred)
+    rmse = np.sqrt(mean_squared_error(y_test, y_pred))
+    r2   = r2_score(y_test, y_pred)
 
-# Group importances back to original feature names
+    print(f"{name:<25} {mae:>9.2f}  {rmse:>9.2f}  {r2:>7.4f}")
+
+    comparison_results[name] = {
+        "mae":  round(mae, 2),
+        "rmse": round(rmse, 2),
+        "r2":   round(r2, 4),
+    }
+
+    if r2 > best_r2:
+        best_r2 = r2
+        best_model_name = name
+        best_pipeline = pipe
+
+print("-" * 58)
+print(f"\n🏆 Best Model: {best_model_name} (R² = {best_r2:.4f})")
+
+# ── Save best model ───────────────────────────────────────────────────────────
+pipeline = best_pipeline
+
+y_pred_best = pipeline.predict(X_test)
+mae  = mean_absolute_error(y_test, y_pred_best)
+rmse = np.sqrt(mean_squared_error(y_test, y_pred_best))
+r2   = r2_score(y_test, y_pred_best)
+
+# Feature importance (only tree-based models support this)
 fi_grouped = {}
-for cat in CAT_FEATURES:
-    idx = [i for i, n in enumerate(feat_names) if n.startswith(cat + "_")]
-    fi_grouped[cat] = float(np.sum(importances[idx]))
-for num in NUM_FEATURES:
-    idx = feat_names.index(num)
-    fi_grouped[num] = float(importances[idx])
+try:
+    ohe_names  = pipeline.named_steps["prep"].named_transformers_["cat"].get_feature_names_out(CAT_FEATURES)
+    feat_names = list(ohe_names) + NUM_FEATURES
+    importances = pipeline.named_steps["model"].feature_importances_
+    for cat in CAT_FEATURES:
+        idx = [i for i, n in enumerate(feat_names) if n.startswith(cat + "_")]
+        fi_grouped[cat] = float(np.sum(importances[idx]))
+    for num in NUM_FEATURES:
+        idx = feat_names.index(num)
+        fi_grouped[num] = float(importances[idx])
+except AttributeError:
+    # Linear Regression has no feature_importances_
+    try:
+        ohe_names  = pipeline.named_steps["prep"].named_transformers_["cat"].get_feature_names_out(CAT_FEATURES)
+        feat_names = list(ohe_names) + NUM_FEATURES
+        coefs = np.abs(pipeline.named_steps["model"].coef_)
+        total = coefs.sum()
+        for cat in CAT_FEATURES:
+            idx = [i for i, n in enumerate(feat_names) if n.startswith(cat + "_")]
+            fi_grouped[cat] = float(np.sum(coefs[idx]) / total)
+        for num in NUM_FEATURES:
+            idx = feat_names.index(num)
+            fi_grouped[num] = float(coefs[idx] / total)
+    except:
+        fi_grouped = {f: 0.0 for f in ALL_FEATURES}
 
 # City-wise stats
 city_stats = df.groupby("city")["price_lakhs"].agg(["mean","min","max"]).round(2).to_dict()
 
 stats = {
-    "mae": round(mae, 2), "rmse": round(rmse, 2), "r2": round(r2, 4),
+    "mae":  round(mae, 2),
+    "rmse": round(rmse, 2),
+    "r2":   round(r2, 4),
+    "best_model": best_model_name,
+    "algorithm_comparison": comparison_results,
     "feature_importances": fi_grouped,
     "cities": list(CITIES.keys()),
     "city_stats": {
@@ -184,8 +225,8 @@ stats = {
     "property_types": PROPERTY_TYPES,
     "furnishing_options": FURNISHING,
     "locality_types": LOCALITIES,
-    "price_min": round(float(y.min()), 2),
-    "price_max": round(float(y.max()), 2),
+    "price_min":  round(float(y.min()), 2),
+    "price_max":  round(float(y.max()), 2),
     "price_mean": round(float(y.mean()), 2),
     "cat_features": CAT_FEATURES,
     "num_features": NUM_FEATURES,
@@ -195,5 +236,5 @@ joblib.dump(pipeline, "india_model.pkl")
 with open("india_model_stats.json", "w") as f:
     json.dump(stats, f, indent=2, ensure_ascii=False)
 
-print("\n✅ india_model.pkl saved")
-print("✅ india_model_stats.json saved")
+print("\n✅ india_model.pkl saved (best model)")
+print("✅ india_model_stats.json saved (with algorithm comparison)")

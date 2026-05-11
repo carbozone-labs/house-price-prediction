@@ -2,6 +2,29 @@
   "mae": 25.45,
   "rmse": 72.84,
   "r2": 0.9814,
+  "best_model": "Gradient Boosting",
+  "algorithm_comparison": {
+    "Linear Regression": {
+      "mae": 143.67,
+      "rmse": 233.22,
+      "r2": 0.8092
+    },
+    "Decision Tree": {
+      "mae": 97.93,
+      "rmse": 176.69,
+      "r2": 0.8905
+    },
+    "Random Forest": {
+      "mae": 71.19,
+      "rmse": 147.37,
+      "r2": 0.9238
+    },
+    "Gradient Boosting": {
+      "mae": 25.45,
+      "rmse": 72.84,
+      "r2": 0.9814
+    }
+  },
   "feature_importances": {
     "city": 0.29925549787308003,
     "property_type": 0.052035722190802304,
