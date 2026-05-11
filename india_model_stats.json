@@ -1,0 +1,157 @@
+{
+  "mae": 25.45,
+  "rmse": 72.84,
+  "r2": 0.9814,
+  "feature_importances": {
+    "city": 0.29925549787308003,
+    "property_type": 0.052035722190802304,
+    "locality_type": 0.07777999798467333,
+    "furnishing": 0.005251000270728317,
+    "area_sqft": 0.5536754486445192,
+    "bedrooms": 0.00030856352931080393,
+    "bathrooms": 0.0017314928868012332,
+    "age_years": 0.003424943104854614,
+    "floor": 0.0017078038783205289,
+    "total_floors": 0.0015685455951398555,
+    "parking": 0.00035267379243471823,
+    "lift": 0.0,
+    "gym": 0.00025210209132857955,
+    "security": 0.0009254045375958638,
+    "power_backup": 0.0007637605739783899,
+    "vastu_compliant": 0.0009670430464321006
+  },
+  "cities": [
+    "Mumbai",
+    "Delhi",
+    "Bangalore",
+    "Pune",
+    "Hyderabad",
+    "Chennai",
+    "Kolkata",
+    "Ahmedabad",
+    "Jaipur",
+    "Surat",
+    "Lucknow",
+    "Noida",
+    "Gurugram",
+    "Navi Mumbai",
+    "Chandigarh"
+  ],
+  "city_stats": {
+    "Mumbai": {
+      "mean": 997.86,
+      "min": 46.3,
+      "max": 8559.56
+    },
+    "Delhi": {
+      "mean": 748.39,
+      "min": 46.26,
+      "max": 4893.76
+    },
+    "Bangalore": {
+      "mean": 624.55,
+      "min": 44.28,
+      "max": 3704.02
+    },
+    "Pune": {
+      "mean": 374.24,
+      "min": 12.21,
+      "max": 2738.08
+    },
+    "Hyderabad": {
+      "mean": 425.87,
+      "min": 20.18,
+      "max": 3404.02
+    },
+    "Chennai": {
+      "mean": 436.91,
+      "min": 20.84,
+      "max": 3116.72
+    },
+    "Kolkata": {
+      "mean": 312.02,
+      "min": 10.0,
+      "max": 2409.01
+    },
+    "Ahmedabad": {
+      "mean": 244.18,
+      "min": 10.25,
+      "max": 1961.25
+    },
+    "Jaipur": {
+      "mean": 203.32,
+      "min": 10.0,
+      "max": 1576.43
+    },
+    "Surat": {
+      "mean": 185.44,
+      "min": 10.0,
+      "max": 999.14
+    },
+    "Lucknow": {
+      "mean": 172.65,
+      "min": 10.0,
+      "max": 1033.22
+    },
+    "Noida": {
+      "mean": 452.38,
+      "min": 34.09,
+      "max": 3602.42
+    },
+    "Gurugram": {
+      "mean": 686.05,
+      "min": 43.56,
+      "max": 5258.58
+    },
+    "Navi Mumbai": {
+      "mean": 520.17,
+      "min": 21.95,
+      "max": 4080.36
+    },
+    "Chandigarh": {
+      "mean": 338.7,
+      "min": 16.67,
+      "max": 2330.46
+    }
+  },
+  "property_types": [
+    "Apartment",
+    "Villa",
+    "Independent House",
+    "Penthouse",
+    "Studio"
+  ],
+  "furnishing_options": [
+    "Unfurnished",
+    "Semi-Furnished",
+    "Fully Furnished"
+  ],
+  "locality_types": [
+    "Prime",
+    "Mid",
+    "Outskirts"
+  ],
+  "price_min": 10.0,
+  "price_max": 8559.56,
+  "price_mean": 448.6,
+  "cat_features": [
+    "city",
+    "property_type",
+    "locality_type",
+    "furnishing"
+  ],
+  "num_features": [
+    "area_sqft",
+    "bedrooms",
+    "bathrooms",
+    "age_years",
+    "floor",
+    "total_floors",
+    "parking",
+    "lift",
+    "gym",
+    "security",
+    "power_backup",
+    "vastu_compliant"
+  ]
+}

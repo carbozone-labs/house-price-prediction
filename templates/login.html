@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GharMol - Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--saffron:#FF6B1A;--navy:#0F1B3D;--gold:#D4AF37;--green:#1A6B3C;--bg:#FFFDF5;--card:#fff;--cream:#FBF5E6;--border:#E8D8B8;--ink:#1A1208;--muted:#7A6A4F;--ff-d:'Yatra One',cursive;--ff-b:'Hind',system-ui,sans-serif}
+body{font-family:var(--ff-b);background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 25% 25%,rgba(255,107,26,.07),transparent 50%),radial-gradient(circle at 75% 75%,rgba(26,107,60,.07),transparent 50%);pointer-events:none}
+.tri{height:5px;width:100%;position:fixed;top:0;left:0;background:linear-gradient(90deg,var(--saffron) 33.3%,#fff 33.3% 66.6%,var(--green) 66.6%);z-index:10}
+.box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2.5rem;width:100%;max-width:430px;box-shadow:0 8px 40px rgba(15,27,61,.1);position:relative;z-index:1;margin-top:1rem}
+.brand{text-align:center;margin-bottom:2rem}
+.b-logo{font-family:var(--ff-d);font-size:2.2rem;color:var(--navy)}
+.b-logo em{color:var(--saffron);font-style:normal}
+.b-sub{font-size:.82rem;color:var(--muted);margin-top:.3rem}
+h2{font-family:var(--ff-d);font-size:1.4rem;text-align:center;margin-bottom:1.5rem;color:var(--ink)}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.8rem;font-weight:600;color:var(--ink);margin-bottom:.35rem}
+.field input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:.75rem 1rem;font-family:var(--ff-b);font-size:.95rem;background:var(--cream);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus{border-color:var(--saffron);background:#fff;box-shadow:0 0 0 3px rgba(255,107,26,.12)}
+.btn{width:100%;padding:1rem;background:linear-gradient(135deg,var(--saffron),#e55000);color:#fff;border:none;border-radius:12px;font-family:var(--ff-d);font-size:1.05rem;cursor:pointer;box-shadow:0 4px 16px rgba(255,107,26,.3);transition:transform .2s,box-shadow .2s;margin-top:.3rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,107,26,.4)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
+.err{background:#fff0ed;border:1.5px solid #ffc4b0;color:#c0392b;border-radius:9px;padding:.75rem 1rem;font-size:.87rem;margin-bottom:1rem;display:none;animation:fadeIn .2s}
+.err.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.divider{height:1px;background:var(--border);margin:1.3rem 0}
+.link-row{text-align:center;font-size:.86rem;color:var(--muted)}
+.link-row a{color:var(--saffron);font-weight:600;text-decoration:none}
+.link-row a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<div class="box">
+  <div class="brand">
+    <div class="b-logo">Ghar<em>Mol</em></div>
+    <div class="b-sub">Indian House Price Predictor</div>
+  </div>
+  <h2>Login Karo</h2>
+  <div class="err" id="err"></div>
+  <div class="field">
+    <label>Email Address</label>
+    <input type="email" id="email" placeholder="aapka@email.com" autocomplete="email"/>
+  </div>
+  <div class="field">
+    <label>Password</label>
+    <input type="password" id="pwd" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')go()"/>
+  </div>
+  <button class="btn" id="btn" onclick="go()">Login Karo</button>
+  <div class="divider"></div>
+  <div class="link-row">Naya account? <a href="/register">Register karo</a></div>
+</div>
+<script>
+async function go(){
+  const btn=document.getElementById('btn');
+  const email=document.getElementById('email').value.trim();
+  const pwd=document.getElementById('pwd').value;
+  const errEl=document.getElementById('err');
+  errEl.classList.remove('show');
+  if(!email||!pwd){show('Email aur password dono bharein');return;}
+  btn.disabled=true;btn.textContent='Login ho raha hai...';
+  try{
+    const res=await fetch('/login',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,password:pwd})
+    });
+    const data=await res.json();
+    if(data.success){
+      btn.textContent='Success! Redirect ho raha hai...';
+      window.location.href=data.redirect||'/';
+    } else {
+      show(data.error||'Login failed');
+      btn.disabled=false;btn.textContent='Login Karo';
+    }
+  } catch(e){
+    show('Server se connection nahi ho pa raha. App chal raha hai?');
+    btn.disabled=false;btn.textContent='Login Karo';
+  }
+}
+function show(msg){const e=document.getElementById('err');e.textContent=msg;e.classList.add('show');}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GharMol - Admin Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--saffron:#FF6B1A;--navy:#0F1B3D;--gold:#D4AF37;--ff-d:'Yatra One',cursive;--ff-b:'Hind',system-ui,sans-serif}
+body{font-family:var(--ff-b);background:#080d1a;color:#e8e0d0;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 30% 40%,rgba(255,107,26,.07),transparent 50%)}
+.box{background:#111827;border:1px solid #1e2d4a;border-radius:20px;padding:2.5rem;width:100%;max-width:400px;position:relative;z-index:1;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--saffron),var(--gold));border-radius:20px 20px 0 0}
+.brand{text-align:center;margin-bottom:2rem}
+.b-logo{font-family:var(--ff-d);font-size:2rem;color:#fff}
+.b-logo em{color:var(--saffron);font-style:normal}
+.badge{display:inline-block;background:rgba(255,107,26,.15);border:1px solid rgba(255,107,26,.3);color:var(--saffron);font-size:.7rem;padding:.3rem .9rem;border-radius:99px;text-transform:uppercase;letter-spacing:.1em;margin-top:.5rem}
+h2{font-family:var(--ff-d);font-size:1.2rem;color:#fff;text-align:center;margin-bottom:1.5rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.78rem;font-weight:600;color:#6B7280;margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.06em}
+.field input{width:100%;border:1.5px solid #1e2d4a;border-radius:10px;padding:.75rem 1rem;font-family:var(--ff-b);font-size:.95rem;background:rgba(255,255,255,.04);color:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus{border-color:var(--saffron);box-shadow:0 0 0 3px rgba(255,107,26,.15)}
+.field input::placeholder{color:#4B5563}
+.btn{width:100%;padding:1rem;background:linear-gradient(135deg,var(--saffron),#e55000);color:#fff;border:none;border-radius:12px;font-family:var(--ff-d);font-size:1.05rem;cursor:pointer;box-shadow:0 4px 20px rgba(255,107,26,.4);transition:transform .2s;margin-top:.3rem}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
+.err{background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.3);color:#ff8a80;border-radius:8px;padding:.75rem 1rem;font-size:.87rem;margin-bottom:1rem;display:none}
+.err.show{display:block}
+.hint{text-align:center;margin-top:1.2rem;font-size:.77rem;color:#4B5563}
+.back{display:block;text-align:center;margin-top:.8rem;color:#4B5563;text-decoration:none;font-size:.82rem;transition:color .2s}
+.back:hover{color:var(--saffron)}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="brand">
+    <div class="b-logo">Ghar<em>Mol</em></div>
+    <div class="badge">Admin Portal</div>
+  </div>
+  <h2>Secure Admin Access</h2>
+  <div class="err" id="err"></div>
+  <div class="field">
+    <label>Admin Email</label>
+    <input type="email" id="email" placeholder="admin@email.com" autocomplete="email"/>
+  </div>
+  <div class="field">
+    <label>Password</label>
+    <input type="password" id="pwd" placeholder="Admin password" onkeydown="if(event.key==='Enter')go()"/>
+  </div>
+  <button class="btn" id="btn" onclick="go()">Access Dashboard</button>
+  <div class="hint">Sirf authorized admin access kar sakta hai</div>
+  <a class="back" href="http://127.0.0.1:5001">Customer App pe jaao</a>
+</div>
+<script>
+async function go(){
+  const btn=document.getElementById('btn');
+  const email=document.getElementById('email').value.trim();
+  const pwd=document.getElementById('pwd').value;
+  document.getElementById('err').classList.remove('show');
+  if(!email||!pwd){show('Email aur password dono bharein');return;}
+  btn.disabled=true;btn.textContent='Verifying...';
+  try{
+    const res=await fetch('/login',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,password:pwd})
+    });
+    const data=await res.json();
+    if(data.success){
+      btn.textContent='Access Granted!';
+      setTimeout(()=>window.location.href=data.redirect||'/',600);
+    } else {
+      show(data.error||'Access denied');
+      btn.disabled=false;btn.textContent='Access Dashboard';
+    }
+  } catch(e){
+    show('Server se connection nahi ho pa raha. Admin app chal raha hai?');
+    btn.disabled=false;btn.textContent='Access Dashboard';
+  }
+}
+function show(msg){const e=document.getElementById('err');e.textContent=msg;e.classList.add('show');}
+</script>
+</body>
+</html>

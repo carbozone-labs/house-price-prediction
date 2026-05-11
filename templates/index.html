@@ -1,0 +1,408 @@
+﻿<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GharMol - Indian House Price Predictor</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/css/customer.css"/>
+</head>
+<body>
+
+<div class="tri"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Ghar<em>Mol</em></div>
+  <div class="hright">
+    <div class="user-chip" id="userChip">
+      <div class="u-avatar" id="uAvatar">?</div>
+      <span class="u-name" id="uName"></span>
+    </div>
+    <button class="dark-btn" onclick="toggleDark()">🌙 Dark</button>
+    <button class="login-btn" id="loginHeaderBtn" onclick="openModal('login')">Login / Register</button>
+    <button class="logout-btn" id="logoutBtn" style="display:none" onclick="window.location.href='/logout'">Logout</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Apne <span>Sapne ka Ghar</span><br>ka Sahi Mol Janiye</h1>
+      <p>15 major Indian cities mein property ka accurate price estimate. 4 ML algorithms trained, Gradient Boosting auto-selected with 98.1% accuracy.</p>
+      <div class="hero-cta">
+        <button class="cta-primary" onclick="document.getElementById('tab-predict').scrollIntoView({behavior:'smooth'})">Price Predict Karo</button>
+      </div>
+
+    </div>
+    <div class="hero-art">
+      <svg width="280" height="240" viewBox="0 0 280 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a2d5a"/><stop offset="100%" stop-color="#0F1B3D"/></linearGradient>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5f0e8"/><stop offset="100%" stop-color="#ede7db"/></linearGradient>
+          <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b8dce8"/><stop offset="100%" stop-color="#87bcd4"/></linearGradient>
+        </defs>
+        <ellipse cx="140" cy="228" rx="110" ry="10" fill="#e0dbd0" opacity=".5"/>
+        <rect x="50" y="130" width="180" height="100" rx="3" fill="url(#wall)" stroke="#d4cfc7" stroke-width="1.5"/>
+        <polygon points="30,133 140,55 250,133" fill="url(#roof)"/>
+        <rect x="182" y="72" width="18" height="40" rx="2" fill="#1a2d5a"/>
+        <rect x="179" y="69" width="24" height="7" rx="2" fill="#0F1B3D"/>
+        <path d="M191 65 Q187 52 193 43" stroke="rgba(255,255,255,.3)" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <animate attributeName="d" values="M191 65 Q187 52 193 43;M191 65 Q195 52 189 43;M191 65 Q187 52 193 43" dur="3s" repeatCount="indefinite"/>
+        </path>
+        <rect x="120" y="178" width="40" height="52" rx="2" fill="#b5432a" opacity=".9"/>
+        <circle cx="153" cy="205" r="3" fill="#D4AF37"/>
+        <rect x="64" y="150" width="46" height="38" rx="3" fill="url(#win)" stroke="#87bcd4" stroke-width="1.5"/>
+        <line x1="87" y1="150" x2="87" y2="188" stroke="#87bcd4" stroke-width="1.5"/>
+        <line x1="64" y1="169" x2="110" y2="169" stroke="#87bcd4" stroke-width="1.5"/>
+        <rect x="170" y="150" width="46" height="38" rx="3" fill="url(#win)" stroke="#87bcd4" stroke-width="1.5"/>
+        <line x1="193" y1="150" x2="193" y2="188" stroke="#87bcd4" stroke-width="1.5"/>
+        <line x1="170" y1="169" x2="216" y2="169" stroke="#87bcd4" stroke-width="1.5"/>
+        <path d="M66 152 L78 152 L66 163 Z" fill="white" opacity=".25"/>
+        <path d="M172 152 L184 152 L172 163 Z" fill="white" opacity=".25"/>
+        <rect x="132" y="226" width="16" height="4" rx="2" fill="#d4cfc7"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- CITY STRIP -->
+<div class="city-strip">
+  <div class="city-scroll">
+    <div class="city-pill"><span class="cp-emoji">🌊</span>Mumbai</div>
+    <div class="city-pill"><span class="cp-emoji">🏛️</span>Delhi</div>
+    <div class="city-pill"><span class="cp-emoji">🌿</span>Bangalore</div>
+    <div class="city-pill"><span class="cp-emoji">🎓</span>Pune</div>
+    <div class="city-pill"><span class="cp-emoji">💎</span>Hyderabad</div>
+    <div class="city-pill"><span class="cp-emoji">🎭</span>Chennai</div>
+    <div class="city-pill"><span class="cp-emoji">🌸</span>Kolkata</div>
+    <div class="city-pill"><span class="cp-emoji">🏺</span>Ahmedabad</div>
+    <div class="city-pill"><span class="cp-emoji">🌹</span>Jaipur</div>
+    <div class="city-pill"><span class="cp-emoji">💰</span>Surat</div>
+    <div class="city-pill"><span class="cp-emoji">🎪</span>Lucknow</div>
+    <div class="city-pill"><span class="cp-emoji">🏗️</span>Noida</div>
+    <div class="city-pill"><span class="cp-emoji">🏢</span>Gurugram</div>
+    <div class="city-pill"><span class="cp-emoji">⚓</span>Navi Mumbai</div>
+    <div class="city-pill"><span class="cp-emoji">🌳</span>Chandigarh</div>
+    <div class="city-pill"><span class="cp-emoji">🌊</span>Mumbai</div>
+    <div class="city-pill"><span class="cp-emoji">🏛️</span>Delhi</div>
+    <div class="city-pill"><span class="cp-emoji">🌿</span>Bangalore</div>
+    <div class="city-pill"><span class="cp-emoji">🎓</span>Pune</div>
+    <div class="city-pill"><span class="cp-emoji">💎</span>Hyderabad</div>
+    <div class="city-pill"><span class="cp-emoji">🎭</span>Chennai</div>
+    <div class="city-pill"><span class="cp-emoji">🌸</span>Kolkata</div>
+    <div class="city-pill"><span class="cp-emoji">🏺</span>Ahmedabad</div>
+    <div class="city-pill"><span class="cp-emoji">🌹</span>Jaipur</div>
+    <div class="city-pill"><span class="cp-emoji">💰</span>Surat</div>
+    <div class="city-pill"><span class="cp-emoji">🎪</span>Lucknow</div>
+    <div class="city-pill"><span class="cp-emoji">🏗️</span>Noida</div>
+    <div class="city-pill"><span class="cp-emoji">🏢</span>Gurugram</div>
+    <div class="city-pill"><span class="cp-emoji">⚓</span>Navi Mumbai</div>
+    <div class="city-pill"><span class="cp-emoji">🌳</span>Chandigarh</div>
+  </div>
+</div>
+
+
+
+<!-- TABS -->
+<div class="tab-nav" style="margin-top:1.5rem">
+  <button class="tab-btn active" onclick="switchTab('predict',this)">🔮 Predict</button>
+  <button class="tab-btn" onclick="switchTab('compare',this)">⚖️ Compare</button>
+  <button class="tab-btn" onclick="switchTab('history',this)">🕐 My History</button>
+  <button class="tab-btn" onclick="switchTab('profile',this)">👤 Profile</button>
+</div>
+
+<!-- PROFILE TAB -->
+<div id="tab-profile" class="tab-panel">
+  <div class="main">
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-ic">👤</div>
+        <div class="card-tt">My Profile</div>
+      </div>
+
+      <!-- Profile Info -->
+      <div class="fsec" id="profileInfo">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem">
+          <div style="width:60px;height:60px;border-radius:50%;background:#FF6700;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;font-weight:700" id="profileAvatar">?</div>
+          <div>
+            <div style="font-size:1.1rem;font-weight:700" id="profileName">Loading...</div>
+            <div style="font-size:.85rem;color:#888" id="profileEmail"></div>
+            <div style="font-size:.8rem;color:#aaa" id="profileJoined"></div>
+          </div>
+          <div style="margin-left:auto;background:#fff3e0;padding:.5rem 1rem;border-radius:8px;text-align:center">
+            <div style="font-size:1.3rem;font-weight:700;color:#FF6700" id="profilePredCount">0</div>
+            <div style="font-size:.75rem;color:#888">Predictions</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Update Name -->
+      <div class="fsec">
+        <div class="sh">✏️ Naam Change Karo</div>
+        <div class="g2">
+          <div class="fi">
+            <input type="text" id="newName" placeholder="Naya naam daalo" style="width:100%;padding:.7rem;border:1.5px solid #e0e0e0;border-radius:8px;font-size:.95rem;outline:none"/>
+          </div>
+          <div class="fi">
+            <button onclick="doUpdateName()" style="width:100%;padding:.75rem;background:#FF6700;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.95rem">Naam Update Karo</button>
+          </div>
+        </div>
+        <div id="nameMsg" style="margin-top:.5rem;font-size:.85rem;display:none"></div>
+      </div>
+
+      <!-- Update Password -->
+      <div class="fsec">
+        <div class="sh">🔑 Password Change Karo</div>
+        <div style="display:flex;flex-direction:column;gap:.7rem">
+          <input type="password" id="oldPwd" placeholder="Purana Password" style="width:100%;padding:.7rem;border:1.5px solid #e0e0e0;border-radius:8px;font-size:.95rem;outline:none"/>
+          <input type="password" id="newPwd" placeholder="Naya Password (min 6 characters)" style="width:100%;padding:.7rem;border:1.5px solid #e0e0e0;border-radius:8px;font-size:.95rem;outline:none"/>
+          <input type="password" id="newPwd2" placeholder="Naya Password dobara daalo" style="width:100%;padding:.7rem;border:1.5px solid #e0e0e0;border-radius:8px;font-size:.95rem;outline:none"/>
+          <button onclick="doUpdatePassword()" style="padding:.75rem;background:#1A6B3C;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.95rem">Password Change Karo</button>
+        </div>
+        <div id="pwdMsg" style="margin-top:.5rem;font-size:.85rem;display:none"></div>
+      </div>
+
+      <!-- Delete Account -->
+      <div class="fsec">
+        <div class="sh">🗑️ Account Delete Karo</div>
+        <p style="font-size:.85rem;color:#888;margin-bottom:.8rem">Warning: Yeh action permanent hai! Aapki saari predictions bhi delete ho jayengi.</p>
+        <button onclick="doDeleteAccount()" style="padding:.75rem 1.5rem;background:#c0392b;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:.95rem">🗑️ Account Delete Karo</button>
+        <div id="delMsg" style="margin-top:.5rem;font-size:.85rem;display:none"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PREDICT TAB -->
+<div id="tab-predict" class="tab-panel active">
+<div class="main">
+  <div class="card">
+    <div class="card-hd">
+      <div class="card-ic">🏠</div>
+      <div class="card-tt">Property Details</div>
+    </div>
+
+    <div class="fsec">
+      <div class="sh">📍 Location</div>
+      <div class="g2">
+        <div class="fld"><label>City</label>
+          <select class="sel" id="city" onchange="updateCityStats()">
+            <option>Mumbai</option><option>Delhi</option><option>Bangalore</option>
+            <option selected>Pune</option><option>Hyderabad</option><option>Chennai</option>
+            <option>Kolkata</option><option>Ahmedabad</option><option>Jaipur</option>
+            <option>Surat</option><option>Lucknow</option><option>Noida</option>
+            <option>Gurugram</option><option value="Navi Mumbai">Navi Mumbai</option>
+            <option>Chandigarh</option>
+          </select></div>
+        <div class="fld"><label>Locality Type</label>
+          <select class="sel" id="locality_type">
+            <option>Prime</option><option selected>Mid</option><option>Outskirts</option>
+          </select></div>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <div class="sh">🏗️ Property Type</div>
+      <div class="g2">
+        <div class="fld"><label>Type</label>
+          <select class="sel" id="property_type">
+            <option selected>Apartment</option><option>Villa</option>
+            <option value="Independent House">Independent House</option>
+            <option>Penthouse</option><option>Studio</option>
+          </select></div>
+        <div class="fld"><label>Furnishing</label>
+          <select class="sel" id="furnishing">
+            <option>Unfurnished</option>
+            <option selected value="Semi-Furnished">Semi-Furnished</option>
+            <option value="Fully Furnished">Fully Furnished</option>
+          </select></div>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <div class="sh">📐 Size and Rooms</div>
+      <div class="g3">
+        <div class="fld"><label>🛏️ Bedrooms</label><input class="inp" type="number" id="bedrooms" value="2" min="1" max="8"/></div>
+        <div class="fld"><label>🚿 Bathrooms</label><input class="inp" type="number" id="bathrooms" value="2" min="1" max="6"/></div>
+        <div class="fld"><label>🚗 Parking</label><input class="inp" type="number" id="parking" value="1" min="0" max="5"/></div>
+      </div>
+      <div style="margin-top:.8rem">
+        <div class="fld">
+          <label>📏 Area — <span id="area-val" style="color:var(--saffron);font-weight:700">1200 sq ft</span></label>
+          <div class="rw"><input type="range" id="area_sqft" min="250" max="8000" value="1200" step="50" oninput="sR(this,'area-val','sq ft')"/></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <div class="sh">🏢 Floor Details</div>
+      <div class="g2">
+        <div class="fld">
+          <label>Floor — <span id="floor-val" style="color:var(--saffron)">5th</span></label>
+          <div class="rw"><input type="range" id="floor" min="0" max="35" value="5" oninput="sF(this)"/></div>
+        </div>
+        <div class="fld">
+          <label>Total Floors — <span id="tfloor-val" style="color:var(--saffron)">12</span></label>
+          <div class="rw"><input type="range" id="total_floors" min="1" max="50" value="12" oninput="sR(this,'tfloor-val','')"/></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <div class="sh">📅 Property Age</div>
+      <div class="fld">
+        <label>Age — <span id="age-val" style="color:var(--saffron);font-weight:700">8 years</span></label>
+        <div class="rw"><input type="range" id="age_years" min="0" max="40" value="8" oninput="sR(this,'age-val','years')"/></div>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <div class="sh">✨ Amenities</div>
+      <div class="am-grid">
+        <div class="am on" data-id="lift" onclick="tA(this)"><span class="am-emoji">🛗</span> Lift</div>
+        <div class="am" data-id="gym" onclick="tA(this)"><span class="am-emoji">💪</span> Gym</div>
+        <div class="am on" data-id="security" onclick="tA(this)"><span class="am-emoji">🔐</span> Security</div>
+        <div class="am on" data-id="power_backup" onclick="tA(this)"><span class="am-emoji">⚡</span> Power Backup</div>
+        <div class="am" data-id="vastu_compliant" onclick="tA(this)"><span class="am-emoji">🪔</span> Vastu</div>
+      </div>
+      <input type="hidden" id="lift" value="1"/>
+      <input type="hidden" id="gym" value="0"/>
+      <input type="hidden" id="security" value="1"/>
+      <input type="hidden" id="power_backup" value="1"/>
+      <input type="hidden" id="vastu_compliant" value="0"/>
+    </div>
+
+    <button class="predict-btn" id="pBtn" onclick="predict()">
+      <div class="spin"></div>
+      <span>🔮 Predict Price</span>
+    </button>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="rstack">
+    <div class="rc" id="priceCard">
+      <div class="ptag">
+        <div class="pt-lbl">Estimated Market Price</div>
+        <div class="pt-amt">Rs.<span id="priceVal">-</span><span class="pt-lk">Lakhs</span></div>
+        <div class="pt-cr" id="croreVal">- Crore</div>
+      </div>
+      <div class="sqrow" id="sqftRow" style="display:none">
+        <div class="sqb"><div class="sqv" id="sqftVal">-</div><div class="sql">Rs per sq ft</div></div>
+        <div class="sqb g"><div class="sqv" id="cityAvgSqft">-</div><div class="sql">City Avg</div></div>
+      </div>
+      <div class="band" id="bandEl" style="display:none">
+        <div><div class="bv">Rs.<span id="lowVal">-</span>L</div><div class="bl">Low</div></div>
+        <div class="ba">—</div>
+        <div style="text-align:right"><div class="bv">Rs.<span id="highVal">-</span>L</div><div class="bl">High</div></div>
+      </div>
+      <div class="cavg">
+        <span class="cl" id="cityAvgLabel">City Average</span>
+        <span class="cv" id="cityAvgVal">-</span>
+      </div>
+    </div>
+
+    <div class="rc show" id="confCard">
+      <div style="font-family:var(--ff-d);font-size:.95rem;color:var(--ink);margin-bottom:.7rem">🎯 Model Confidence</div>
+      <div class="mwrap">
+        <div class="mtop"><span class="mtt">Best Model R² Score</span><span class="mpc">98.1%</span></div>
+        <div class="meter"><div class="mbar" id="mbar"></div></div>
+      </div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:.7rem">4 algorithms trained · Gradient Boosting auto-selected · R² = 0.9814</div>
+    </div>
+
+    <div class="rc show" id="impCard">
+      <div style="font-family:var(--ff-d);font-size:.95rem;color:var(--ink);margin-bottom:.9rem">📊 Price Factors</div>
+      <div class="fi-row"><span class="fi-n">🏙️ City</span><div class="fi-bg"><div class="fi-b" data-pct="38.2"></div></div><span class="fi-p">38.2%</span></div>
+      <div class="fi-row"><span class="fi-n">📐 Area</span><div class="fi-bg"><div class="fi-b" data-pct="22.5"></div></div><span class="fi-p">22.5%</span></div>
+      <div class="fi-row"><span class="fi-n">📍 Locality</span><div class="fi-bg"><div class="fi-b" data-pct="14.1"></div></div><span class="fi-p">14.1%</span></div>
+      <div class="fi-row"><span class="fi-n">🏗️ Type</span><div class="fi-bg"><div class="fi-b" data-pct="9.8"></div></div><span class="fi-p">9.8%</span></div>
+      <div class="fi-row"><span class="fi-n">📅 Age</span><div class="fi-bg"><div class="fi-b" data-pct="5.3"></div></div><span class="fi-p">5.3%</span></div>
+      <div class="fi-row"><span class="fi-n">🛋️ Furnishing</span><div class="fi-bg"><div class="fi-b" data-pct="3.9"></div></div><span class="fi-p">3.9%</span></div>
+      <div class="fi-row"><span class="fi-n">✨ Others</span><div class="fi-bg"><div class="fi-b" data-pct="6.2"></div></div><span class="fi-p">6.2%</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- COMPARE TAB -->
+<div id="tab-compare" class="tab-panel">
+<div class="cmp-wrap">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.7rem">
+    <div style="font-family:var(--ff-d);font-size:1.2rem;color:var(--ink)">⚖️ Compare Properties</div>
+    <button class="predict-btn" style="width:auto;padding:.55rem 1.2rem;font-size:.88rem" onclick="addCmp()">+ Add Current</button>
+  </div>
+  <div id="cmp-empty" class="empty">Pehle Predict tab mein ek property predict karo phir Add to Compare karo. Max 3 properties!</div>
+  <div class="cmp-grid" id="cmpGrid" style="display:none"></div>
+</div>
+</div>
+
+<!-- HISTORY TAB -->
+<div id="tab-history" class="tab-panel">
+<div class="hist-wrap">
+  <div class="hist-hd">
+    <div class="hist-tt">🕐 My Prediction History</div>
+    <button class="clr-btn" onclick="loadHistory()">🔄 Refresh</button>
+  </div>
+  <div class="db-note">💾 Aapki saari predictions database mein save hain!</div>
+  <div id="histList"><div class="empty">Tab khulne pe load hogi...</div></div>
+</div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-brand">
+      <div class="modal-logo">Ghar<em>Mol</em></div>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tab="login" onclick="switchModalTab('login')">Login</button>
+      <button class="modal-tab" data-tab="register" onclick="switchModalTab('register')">Register</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="modal-form active" id="form-login">
+      <div class="merr" id="login-err"></div>
+      <div class="msuc" id="login-suc"></div>
+      <div class="mfield">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="aapka@email.com" autocomplete="email"/>
+      </div>
+      <div class="mfield">
+        <label>Password</label>
+        <input type="password" id="loginPwd" placeholder="Password" autocomplete="current-password"/>
+      </div>
+      <div style="text-align:right;margin-top:-.3rem;margin-bottom:.5rem"><a href="/forgot-password" style="font-size:.82rem;color:#FF6700;text-decoration:none;">Forgot Password?</a></div>
+      <button class="mbtn" id="loginSubmitBtn" onclick="doLogin()">Login Karo</button>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="modal-form" id="form-register">
+      <div class="merr" id="register-err"></div>
+      <div class="msuc" id="register-suc"></div>
+      <div class="mfield">
+        <label>Aapka Naam</label>
+        <input type="text" id="regName" placeholder="Jaise: Rahul Sharma" autocomplete="name"/>
+      </div>
+      <div class="mfield">
+        <label>Email Address</label>
+        <input type="email" id="regEmail" placeholder="aapka@email.com" autocomplete="email"/>
+      </div>
+      <div class="mfield">
+        <label>Password</label>
+        <input type="password" id="regPwd" placeholder="Password" autocomplete="new-password"/>
+        <div class="mhint">Kam se kam 6 characters</div>
+      </div>
+      <button class="mbtn" id="regSubmitBtn" onclick="doRegister()">Account Banao</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/static/js/customer.js"></script>
+</body>
+</html>

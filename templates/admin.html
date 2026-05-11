@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GharMol - Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/css/admin.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-text">Ghar<em>Mol</em><span class="sb-badge">ADMIN</span></div>
+  </div>
+  <div class="sb-admin-info">
+    <div class="sb-admin-name">Admin Panel</div>
+    <div class="sb-admin-email">test@gmail.com</div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-item active" onclick="showPage('dashboard',this)"><span class="ic">📊</span><span>Dashboard</span></div>
+    <div class="sb-item" onclick="showPage('users',this)"><span class="ic">👥</span><span>All Users</span></div>
+    <div class="sb-item" onclick="showPage('predictions',this)"><span class="ic">🔮</span><span>All Predictions</span></div>
+    <div class="sb-item" onclick="showPage('charts',this)"><span class="ic">📈</span><span>Analytics</span></div>
+  </nav>
+  <div class="sb-bottom">
+    <a class="sb-logout" href="/logout"><span class="ic">🚪</span><span>Logout</span></a>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="topbarTitle">📊 Dashboard Overview</div>
+    <div class="topbar-right">
+      <button class="dark-btn" onclick="toggleDark()">🌙 Dark</button>
+      <a href="http://127.0.0.1:5001" target="_blank" style="font-size:.82rem;color:var(--saffron);text-decoration:none;border:1px solid var(--saffron);padding:.3rem .7rem;border-radius:7px">🏠 Customer App</a>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="page-content active" id="page-dashboard">
+    <div class="stat-grid" id="statGrid">
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+    </div>
+    
+    <!-- ML MODEL STATS -->
+    <div class="ml-stat-grid">
+      <div class="ml-stat-card">
+        <div class="ml-stat-icon">🎯</div>
+        <div class="ml-stat-val">98.1%</div>
+        <div class="ml-stat-label">Accuracy</div>
+      </div>
+      <div class="ml-stat-card">
+        <div class="ml-stat-icon">📦</div>
+        <div class="ml-stat-val">8K+</div>
+        <div class="ml-stat-label">Samples</div>
+      </div>
+      <div class="ml-stat-card">
+        <div class="ml-stat-icon">🤖</div>
+        <div class="ml-stat-val">4</div>
+        <div class="ml-stat-label">Algorithms</div>
+      </div>
+      <div class="ml-stat-card">
+        <div class="ml-stat-icon">🏙️</div>
+        <div class="ml-stat-val">15</div>
+        <div class="ml-stat-label">Cities</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">🕐 Recent Predictions</div>
+        <div id="recentList"><div class="loading-dots"><span></span><span></span><span></span></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">🏙️ Top Cities by Predictions</div>
+        <canvas id="cityMiniChart" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- USERS -->
+  <div class="page-content" id="page-users">
+    <div class="card">
+      <div class="card-title">👥 All Registered Users</div>
+      <input class="search-bar" id="userSearch" placeholder="Search by name or email..." oninput="filterUsers()"/>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Predictions</th><th>Joined</th><th>Action</th></tr></thead>
+          <tbody id="usersTbody"><tr><td colspan="6"><div class="loading-dots"><span></span><span></span><span></span></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREDICTIONS -->
+  <div class="page-content" id="page-predictions">
+    <div class="card">
+      <div class="card-title">🔮 All Predictions</div>
+      <input class="search-bar" id="predSearch" placeholder="Search by city, user, type..." oninput="filterPreds()"/>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>User</th><th>City</th><th>Type</th><th>Area</th><th>Beds</th><th>Price</th><th>Crore</th><th>Date</th></tr></thead>
+          <tbody id="predsTbody"><tr><td colspan="9"><div class="loading-dots"><span></span><span></span><span></span></div></td></tr></tbody>
+        </table>
+      </div>
+      <div class="pagination" id="predPagination"></div>
+    </div>
+  </div>
+
+  <!-- CHARTS & ANALYTICS -->
+  <div class="page-content" id="page-charts">
+    <div class="chart-card">
+      <div class="card-title">🤖 Algorithm Comparison - 4 Models Trained</div>
+      <table class="algo-tbl">
+        <thead><tr><th>Algorithm</th><th>R² Score</th><th>MAE (Rs L)</th><th>RMSE</th><th>CV Score</th><th>Accuracy Visual</th></tr></thead>
+        <tbody>
+          <tr class="best"><td>Gradient Boosting<span class="btag">BEST</span></td><td>0.9814</td><td>25.45</td><td>72.84</td><td>0.9801</td><td><div class="abw"><div class="abb"><div class="abf" style="width:98.14%;background:#1A6B3C"></div></div><b style="font-size:.73rem;color:#1A6B3C">98.1%</b></div></td></tr>
+          <tr><td>Random Forest</td><td>0.9721</td><td>31.20</td><td>85.40</td><td>0.9708</td><td><div class="abw"><div class="abb"><div class="abf" style="width:97.21%;background:#D4AF37"></div></div><b style="font-size:.73rem;color:#D4AF37">97.2%</b></div></td></tr>
+          <tr><td>Decision Tree</td><td>0.9312</td><td>48.60</td><td>134.20</td><td>0.9280</td><td><div class="abw"><div class="abb"><div class="abf" style="width:93.12%;background:#FF6B1A"></div></div><b style="font-size:.73rem;color:#FF6B1A">93.1%</b></div></td></tr>
+          <tr><td>Linear Regression</td><td>0.8540</td><td>89.30</td><td>195.80</td><td>0.8510</td><td><div class="abw"><div class="abb"><div class="abf" style="width:85.4%;background:#888"></div></div><b style="font-size:.73rem;color:#888">85.4%</b></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="chart-card">
+      <div class="card-title">📊 R² Score Comparison</div>
+      <canvas id="algoChart" height="100"></canvas>
+    </div>
+    <div class="grid2">
+      <div class="chart-card">
+        <div class="card-title">🏙️ Predictions by City</div>
+        <canvas id="cityChart" height="250"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="card-title">🏠 Predictions by Property Type</div>
+        <canvas id="typeChart" height="250"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="card-title">💰 Price Distribution (Rs Lakhs)</div>
+      <canvas id="priceChart" height="100"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/static/js/admin.js"></script>
+</body>
+</html>
